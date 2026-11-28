@@ -2,6 +2,12 @@
 
 Every release records the exact `rmscene` revision it follows.
 
+## 0.1.2 - 2026-11-28
+
+- Links `rmindex-ts` on GitHub and npm in the README package table.
+- Migrates build and CI tooling from npm to `pnpm@12.8.1` and adds type-aware `oxlint` checks.
+- Removes an unused `ParagraphStyle` import and redundant `as Block` assertion in `src/scene-stream.ts`.
+
 ## 0.1.1 - 2026-08-20
 
 - Documents the lineage in the README: what the TypeScript rewrite fixes for Paper Pro, what it adds on
