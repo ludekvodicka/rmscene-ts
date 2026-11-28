@@ -10,7 +10,6 @@ import {
   type GlyphRange,
   type Group,
   type Line,
-  type ParagraphStyle,
   type Pen,
   type PenColor,
   type Point,
@@ -243,7 +242,7 @@ export function readBlocksWithContext(data: Uint8Array, context: ReadContext): B
     try {
       const block = parse(stream, info);
       const extraData = stream.finish(`block type ${blockType}`);
-      blocks.push({ ...block, extraData } as Block);
+      blocks.push({ ...block, extraData });
     } catch (cause) {
       const detail = cause instanceof Error ? cause.message : String(cause);
       const message = `Error reading block type ${blockType} at offset ${headerOffset}: ${detail}`;

@@ -44,23 +44,24 @@
   "engines": {
     "node": ">=20"
   },
-  "overrides": {
-    "esbuild": "0.28.2"
-  },
+  "packageManager": "pnpm@12.8.1",
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node scripts/create-cjs-declarations.mjs",
+    "lint": "oxlint --type-aware",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:package": "npm run build && node tests/package/esm.mjs && node tests/package/cjs.cjs && tsc -p tsconfig.package.json && publint",
-    "check": "npm run typecheck && npm run test && npm run test:package",
+    "test:package": "pnpm run build && node tests/package/esm.mjs && node tests/package/cjs.cjs && tsc -p tsconfig.package.json && publint",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run test:package",
     "goldens": "python scripts/regenerate-goldens.py --rmscene ../rmscene",
     "goldens:writer": "python scripts/regenerate-writer-goldens.py --rmscene ../rmscene",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "pnpm run check"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
     "fast-check": "^4.9.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2008",
     "publint": "^0.3.23",
     "tsup": "^8.5.1",
     "typescript": "^7.0.2",
